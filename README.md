@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Technical Task – Authentication & Users Module
 
-## Getting Started
+This project is a frontend technical task implemented using **Next.js (App Router)** with a focus on clean architecture, proper authentication flow, and production-ready patterns.
 
-First, run the development server:
+The scope of the task was limited to **Phase 1 (Authentication)** and **Phase 2 (Users List)**, as agreed.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🧱 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Next.js (App Router)**
+- **React + TypeScript**
+- **Material UI (MUI)**
+- **React Hook Form**
+- **React Query (TanStack Query)**
+- **Axios**
+- **JWT-based Authentication**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📌 Implemented Features
 
-To learn more about Next.js, take a look at the following resources:
+### ✅ Phase 1 – Authentication
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+#### 1. Login
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Route: `/login`
+- Username & password authentication
+- Integrated with backend JWT authentication API
+- Handles all specified error cases:
+   - Invalid credentials (401)
+   - Account locked (403)
+   - Password expiration (401 with specific backend message)
+- Stores `access_token` and `refresh_token` securely in `localStorage`
+- Redirects authenticated users to `/users`
 
-## Deploy on Vercel
+#### 2. Password Expiration & Change
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Route: `/change-password`
+- Triggered automatically when backend indicates password expiration
+- Form validation:
+   - Current password (required)
+   - New password (minimum 8 characters)
+   - Confirm password (must match)
+- Authenticated request using Bearer token
+- Proper error handling for:
+   - Incorrect current password
+   - Weak password
+   - Password mismatch
+   - Expired or invalid token
+- Redirects user back to `/users` after successful password change
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### ✅ Phase 2 – Users List
+
+#### Users Management Page
+
+- Route: `/users`
+- Protected using an authentication guard
+- Fetches data from:
